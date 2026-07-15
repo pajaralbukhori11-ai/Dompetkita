@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asisten Keuangan Pajar - WA Original Style</title>
+    <!-- Chart.js via CDN untuk membuat diagram -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+        
+        body {
+            background-color: #dadbd3; /* Warna dasar luar */
+            color: #111b21;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 600px;
+            width: 100%;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            padding: 0;
+            background-color: #fff;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+        
+        /* 1. HEADER ORIGINAL WHATSAPP (TEAL GREEN) */
+        .wa-header {
+            background-color: #008069; /* Hijau WhatsApp Asli */
+            color: #ffffff;
+            padding: 14px 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        .wa-avatar {
+            width: 40px;
+            height: 40px;
+            background-color: #005e4c;
+            color: #ffffff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+        }
+        .wa-header-info {
+            flex: 1;
+        }
+        .wa-name {
+            font-size: 1.05rem;
+            font-weight: 700; /* Tebal di Nama */
+            letter-spacing: -0.1px;
+        }
+        .wa-status {
+            font-size: 0.75rem;
+            color: #86ffd3;
+            font-weight: 600;
+        }
+
+        /* 2. BACKGROUND CHAT KREM KHAS WHATSAPP */
+        .chat-container {
+            flex: 1;
+            background-color: #efeae2; /* Warna legendaris background WA */
+            padding: 16px;
+            overflow-y: auto;
+            max-height: 380px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        
+        .msg {
+            max-width: 85%;
+            padding: 8px 12px;
+            font-size: 0.93rem;
+            line-height: 1.4;
+            color: #111b21;
+            box-shadow: 0 1px 1px rgba(0,0,0,0.15);
+        }
+        
+        /* Balon Chat User (Kanan, Hijau Muda WA) */
+        .msg.user {
+            background-color: #d9fdd3; /* Hijau muda balon WA */
+            align-self: flex-end;
+            border-radius: 8px 8px 0px 8px;
+        }
+        
+        /* Balon Chat Bot (Kiri, Putih Murni) */
+        .msg.bot {
+            background-color: #ffffff;
+            align-self: flex-start;
+            border-radius: 8px 8px 8px 0px;
+        }
+        
+        /* Menebalkan isi teks penting di dalam chat */
+        .msg b, .msg strong {
+            font-weight: 700;
+        }
+        
+        .msg-time {
+            display: inline-block;
+            font-size: 0.68rem;
+            float: right;
+            margin-top: 4px;
+            margin-left: 8px;
+            color: #667781;
+            font-weight: 500;
+        }
+
+        /* 3. INPUT BAR BULAT ALA WA ORIGINAL */
+        .input-container {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 10px;
+            background-color: #f0f2f5;
+        }
+        .input-container input {
+            flex: 1;
+            background-color: #ffffff;
+            border: none;
+            padding: 11px 16px;
+            color: #111b21;
+            font-size: 0.95rem;
+            font-weight: 600; /* Ketikan teks tegas tapi rapi */
+            border-radius: 20px;
+            outline: none;
+        }
+        .input-container button {
+            background-color: #008069; /* Tombol bulat hijau */
+            color: #ffffff;
+            border: none;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.15rem;
+            cursor: pointer;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+        }
+        .input-container button:active {
+            background-color: #005e4c;
+        }
+
+        /* 4. DASHBOARD DENGAN CHROME THEME */
+        .dashboard-section {
+            background-color: #f0f2f5;
+            padding: 16px;
+            border-top: 1px solid #e3e5e8;
+        }
+        
+        .card-box {
+            background-color: #ffffff;
+            border-radius: 12px;
+            padding: 14px;
+            margin-bottom: 16px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+        
+        .section-title {
+            font-size: 0.9rem;
+            color: #008069; /* Judul berwarna hijau WA */
+            font-weight: 700;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .btn-group-action {
+            display: flex;
+            gap: 6px;
+        }
+        
+        .btn-action {
+            background-color: #ffffff;
+            color: #008069;
+            border: 1px solid #008069;
+            padding: 5px 12px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            border-radius: 16px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            transition: all 0.2s;
+        }
+        .btn-action:active {
+            background-color: #f0f2f5;
+        }
+        .btn-wa {
+            background-color: #008069;
+            color: #ffffff;
+        }
+        .btn-wa:active {
+            background-color: #005e4c;
+            color: #ffffff;
+        }
+
+        /* Tabel Lembut Berwarna Khas WA */
+        .table-wrapper {
+            overflow-x: auto;
+            border-radius: 8px;
+            border: 1px solid #e3e5e8;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.82rem;
+        }
+        th, td {
+            padding: 10px 12px;
+            border-bottom: 1px solid #e3e5e8;
+            font-weight: 600;
+            color: #111b21;
+        }
+        th {
+            background-color: #f8f9fa;
+            color: #667781;
+            font-weight: 700;
+            font-size: 0.78rem;
+        }
+        tr:last-child td {
+            border-bottom: none;
+        }
+        
+        /* Aksen Warna Tabel yang Bersih */
+        .txt-masuk { color: #008069; font-weight: 700; }
+        .txt-keluar { color: #ea580c; font-weight: 700; }
+        .txt-saldo { font-weight: 700; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- WHATSAPP ORIGINAL HEADER -->
+        <div class="wa-header">
+            <div class="wa-avatar">
+                <i class='bx bx-user-voice'></i>
+            </div>
+            <div class="wa-header-info">
+                <div class="wa-name">Asisten Keuangan Pajar</div>
+                <div class="wa-status">online</div>
+            </div>
+        </div>
+
+        <!-- AREA RUANG CHAT (BACKGROUND KREM WA) -->
+        <div class="chat-container" id="chatBox">
+            <div class="msg bot">
+                Halo Al. Sistem siap mencatat. Silakan ketik transaksi masuk/keluar uang kamu di bawah ini.
+                <span class="msg-time">14.35</span>
+            </div>
+        </div>
+
+        <!-- KOLOM INPUT CHAT BULAT ORIGINAL WA -->
+        <div class="input-container">
+            <input type="text" id="userInput" placeholder="Ketik pesan transaksi..." onkeydown="if(event.key === 'Enter') kirimChat()">
+            <button onclick="kirimChat()"><i class='bx bxs-send'></i></button>
+        </div>
+
+        <!-- DASHBOARD DATA INTERFACE -->
+        <div class="dashboard-section">
+            
+            <!-- Tren Chart Card -->
+            <div class="card-box">
+                <div class="section-title">
+                    <span>📈 TREN SALDO PRIBADI</span>
+                </div>
+                <div style="max-height: 170px;">
+                    <canvas id="trenChart" style="max-height: 170px; width: 100%;"></canvas>
+                </div>
+            </div>
+
+            <!-- Log Transaksi Card -->
+            <div class="card-box">
+                <div class="section-title">
+                    <span>📋 LOG TRANSAKSI</span>
+                    <div class="btn-group-action">
+                        <button class="btn-action btn-wa" onclick="kirimKeWhatsApp()"><i class='bx bxl-whatsapp'></i> Laporan WA</button>
+                        <button class="btn-action" onclick="hapusSemuaData()">RESET</button>
+                    </div>
+                </div>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>WAKTU</th>
+                                <th>KETERANGAN</th>
+                                <th>NOMINAL</th>
+                                <th>SALDO</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tableBody">
+                            <!-- Data otomatis masuk -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        let dataKeuangan = JSON.parse(localStorage.getItem('catatan_keuangan_mono')) || [];
+        let myChart = null;
+
+        window.onload = function() {
+            perbaruiTampilan();
+            scrollChatBawah();
+        };
+
+        function kirimChat() {
+            let inputField = document.getElementById('userInput');
+            let teksUtama = inputField.value.trim();
+            if (teksUtama === '') return;
+
+            let infoWaktu = new Date();
+            let jamMenit = String(infoWaktu.getHours()).padStart(2, '0') + "." + String(infoWaktu.getMinutes()).padStart(2, '0');
+
+            tampilkanBubble(teksUtama, 'user', jamMenit);
+            inputField.value = '';
+
+            let hasilAnalisis = parseTransaksi(teksUtama);
+
+            setTimeout(() => {
+                if (hasilAnalisis) {
+                    let saldoTerakhir = dataKeuangan.length > 0 ? dataKeuangan[dataKeuangan.length - 1].sisaUang : 0;
+                    let sisaSekarang = hasilAnalisis.tipe === 'masuk' ? saldoTerakhir + hasilAnalisis.nominal : saldoTerakhir - hasilAnalisis.nominal;
+
+                    let tgl = String(infoWaktu.getDate()).padStart(2, '0');
+                    let bln = String(infoWaktu.getMonth() + 1).padStart(2, '0');
+                    let thn = infoWaktu.getFullYear();
+
+                    let dataBaru = {
+                        waktu: `${tgl}/${bln} ${jamMenit}`,
+                        tipe: hasilAnalisis.tipe,
+                        nominal: hasilAnalisis.nominal,
+                        keterangan: hasilAnalisis.keterangan,
+                        sisaUang: sisaSekarang
+                    };
+
+                    dataKeuangan.push(dataBaru);
+                    localStorage.setItem('catatan_keuangan_mono', JSON.stringify(dataKeuangan));
+
+                    let balasanBot = `<b>BERHASIL DISIMPAN!</b><br><br>
+                                      • Tanggal: ${tgl}/${bln}/${thn}<br>
+                                      • Nominal: <b>Rp ${formatRupiah(hasilAnalisis.nominal)}</b> (${hasilAnalisis.tipe.toUpperCase()})<br>
+                                      • Detail: ${hasilAnalisis.keterangan.toUpperCase()}<br>
+                                      • Total Saldo: <b>Rp ${formatRupiah(sisaSekarang)}</b>`;
+                    
+                    tampilkanBubble(balasanBot, 'bot', jamMenit);
+                    perbaruiTampilan();
+                } else {
+                    tampilkanBubble("<b>FORMAT GAGAL.</b><br>Gunakan kalimat tegas, contoh:<br>- <i>keluar 10ribu beli bensin</i><br>- <i>masuk 200ribu bonus</i>", 'bot', jamMenit);
+                }
+                scrollChatBawah();
+            }, 400);
+        }
+
+        function parseTransaksi(text) {
+            let bersih = text.toLowerCase();
+            let tipe = '';
+
+            if (bersih.includes('masuk') || bersih.includes('tambah') || bersih.includes('dapat')) {
+                tipe = 'masuk';
+            } else if (bersih.includes('keluar') || bersih.includes('jajan') || bersih.includes('beli') || bersih.includes('bayar')) {
+                tipe = 'keluar';
+            }
+
+            if (!tipe) return null;
+
+            let angkaMatch = bersih.match(/\d+\s*ribu|\d+\s*juta|\d+/g);
+            if (!angkaMatch) return null;
+
+            let stringAngka = angkaMatch[0];
+            let nominal = 0;
+
+            if (stringAngka.includes('ribu')) {
+                nominal = parseInt(stringAngka.replace('ribu', '')) * 1000;
+            } else if (stringAngka.includes('juta')) {
+                nominal = parseInt(stringAngka.replace('juta', '')) * 1000000;
+            } else {
+                nominal = parseInt(stringAngka.replace(/[^0-9]/g, ''));
+            }
+
+            let keterangan = bersih
+                .replace('keluar uang', '')
+                .replace('masuk uang', '')
+                .replace('keluar', '')
+                .replace('masuk', '')
+                .replace(stringAngka, '')
+                .trim();
+
+            if (keterangan === '') keterangan = 'UMUM / LAIN-LAIN';
+
+            return { tipe, nominal, keterangan };
+        }
+
+        function tampilkanBubble(teks, sender, waktu) {
+            let chatBox = document.getElementById('chatBox');
+            let bubble = document.createElement('div');
+            bubble.classList.add('msg', sender);
+            bubble.innerHTML = `${teks} <span class="msg-time">${waktu}</span>`;
+            chatBox.appendChild(bubble);
+        }
+
+        function scrollChatBawah() {
+            let chatBox = document.getElementById('chatBox');
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }
+
+        function formatRupiah(angka) {
+            return angka.toLocaleString('id-ID');
+        }
+
+        function perbaruiTampilan() {
+            let tbody = document.getElementById('tableBody');
+            tbody.innerHTML = '';
+
+            let labelGrafik = [];
+            let dataSaldoGrafik = [];
+
+            dataKeuangan.forEach((item, index) => {
+                let baris = document.createElement('tr');
+                let penandaTipe = item.tipe === 'masuk' ? `<span class="txt-masuk">+Rp ${formatRupiah(item.nominal)}</span>` : `<span class="txt-keluar">-Rp ${formatRupiah(item.nominal)}</span>`;
+                
+                baris.innerHTML = `
+                    <td>${item.waktu}</td>
+                    <td>${item.keterangan.toUpperCase()}</td>
+                    <td>${penandaTipe}</td>
+                    <td class="txt-saldo">Rp ${formatRupiah(item.sisaUang)}</td>
+                `;
+                tbody.appendChild(baris);
+
+                labelGrafik.push(`#${index + 1}`);
+                dataSaldoGrafik.push(item.sisaUang);
+            });
+
+            let ctx = document.getElementById('trenChart').getContext('2d');
+            if (myChart) {
+                myChart.destroy();
+            }
+
+            // Grafik diubah menjadi aksen hijau WA agar senada
+            myChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: labelGrafik,
+                    datasets: [{
+                        label: 'SALDO',
+                        data: dataSaldoGrafik,
+                        borderColor: '#008069',
+                        backgroundColor: 'rgba(0, 128, 105, 0.05)',
+                        borderWidth: 2.5,
+                        pointBackgroundColor: '#008069',
+                        pointRadius: 2,
+                        tension: 0.1,
+                        fill: true
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    scales: {
+                        y: {
+                            grid: { color: '#f3f4f6' },
+                            ticks: { color: '#667781', font: { weight: 'bold', size: 10 } }
+                        },
+                        x: {
+                            grid: { display: false },
+                            ticks: { color: '#667781', font: { weight: 'bold', size: 10 } }
+                        }
+                    },
+                    plugins: {
+                        legend: { display: false }
+                    }
+                }
+            });
+        }
+
+        function kirimKeWhatsApp() {
+            if (dataKeuangan.length === 0) {
+                alert("Belum ada data transaksi untuk dikirim, Al!");
+                return;
+            }
+
+            let saldoAkhir = dataKeuangan[dataKeuangan.length - 1].sisaUang;
+            
+            let teksWA = `*📊 LAPORAN KEUANGAN PAJAR*\n`;
+            teksWA += `-----------------------------------------\n`;
+            teksWA += `*💰 TOTAL SALDO SAAT INI:* Rp ${formatRupiah(saldoAkhir)}\n`;
+            teksWA += `-----------------------------------------\n`;
+            teksWA += `*📋 3 TRANSAKSI TERAKHIR:*\n`;
+
+            let dataTerbatas = dataKeuangan.slice(-3);
+            dataTerbatas.forEach((item) => {
+                let simbol = item.tipe === 'masuk' ? '(+) Pemasukan' : '(-) Pengeluaran';
+                teksWA += `• ${item.waktu} | ${item.keterangan.toUpperCase()}\n  *${simbol}:* Rp ${formatRupiah(item.nominal)}\n`;
+            });
+            
+            teksWA += `-----------------------------------------\n`;
+            teksWA += `_Dikirim otomatis via Web Log Keuangan Pribadi._`;
+
+            let urlWA = `https://api.whatsapp.com/send?text=${encodeURIComponent(teksWA)}`;
+            window.open(urlWA, '_blank');
+        }
+
+        function hapusSemuaData() {
+            if (confirm("HAPUS SELURUH LOG DATA KEUANGAN?")) {
+                dataKeuangan = [];
+                localStorage.removeItem('catatan_keuangan_mono');
+                perbaruiTampilan();
+                let infoWaktu = new Date();
+                let jamMenit = String(infoWaktu.getHours()).padStart(2, '0') + "." + String(infoWaktu.getMinutes()).padStart(2, '0');
+                tampilkanBubble("SYSTEM RESET: Semua data dibersihkan.", 'bot', jamMenit);
+                scrollChatBawah();
+            }
+        }
+    </script>
+</body>
+</html>
